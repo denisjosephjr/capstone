@@ -1,8 +1,39 @@
 Denis: Host Backend on Render
 
+
+
+
+
 Vince: Get minimally working frontend
 
+
+
+
+
+
 Mikhail: Sign into Supabase and checkin with Denis to link it
+
+- Finalize schema (Users, Classes, Submissions, Analysis_Reports) + all constraints (PK/FK/UQ/ENUM)
+- Confirm embedding vector dimension with AI/ML teammate
+- Pick pgvector index type + distance metric (cosine vs. L2)
+- Define auth rules at the data level (password hashing, unique username/email, failed_attempts lockout logic)
+- Document schema for the SDD (diagrams + data dictionary)
+- Set up the Supabase project, enable pgvector extension
+- Write migrations for all tables (version-controlled, not manual UI clicks)
+- Build Row-Level Security policies (students see only their data, instructors see only their classes)
+- Implement the similarity-search query (nearest-neighbor + threshold for flagging)
+- Write insert/read functions for backend to call
+- Handle is_personal class bucket logic correctly in queries
+- Index and performance-tune as data grows
+- Set up backups/retention policy
+- Write tests for the database layer (constraints behave correctly, queries return correct results on known test data)
+- Agree with backend on the insert/read contract and the exact write sequence on submission upload
+- Agree with backend on error handling (lockouts, duplicates) surfaced to frontend
+- Share connection/auth details with backend (keys, RLS implications)
+- Confirm with frontend what fields each screen needs back
+- Confirm with frontend how role drives visible data
+- Confirm with frontend the shape of similarity-results data
+- Support final integration testing and the live demo
 
 (Tauha: Work with Vince on frontend)
 
