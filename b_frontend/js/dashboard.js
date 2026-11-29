@@ -12,27 +12,8 @@
 
   // ---------- this is for the navigation and greeting thing ----------
 
-  $('user-name').textContent = user.firstName;
+  PantherUI.initNav(user);
   $('greeting').textContent = `Welcome back, ${user.firstName}`;
-  if (user.avatarUrl) {
-    $('user-avatar').src = user.avatarUrl;
-    $('user-avatar').hidden = false;
-  } else {
-    // no pfp so we just show their initials in a circle
-    $('user-initials').textContent = (user.firstName[0] + (user.lastName[0] || '')).toUpperCase();
-    $('user-initials').hidden = false;
-  }
-
-  // lil account menu with log out
-  $('menu-btn').addEventListener('click', () => {
-    const open = $('user-menu').hidden;
-    $('user-menu').hidden = !open;
-    $('menu-btn').setAttribute('aria-expanded', String(open));
-  });
-  $('logout-btn').addEventListener('click', async () => {
-    await PantherAPI.signOut();
-    window.location.href = 'index.html';
-  });
 
 
   // ---------- class dropdown ----------
@@ -43,53 +24,16 @@
 
   // ---------- stats + the table ----------
 
-  const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const statusLabel = { accepted: 'Accepted', flagged: 'Flagged', pending: 'Pending' };
-
-  // makes one table row. using textContent so nobody can sneak html in thru a file name
-  function buildRow(sub) {
-    const tr = document.createElement('tr');
-    const cell = (text, cls) => {
-      const td = document.createElement('td');
-      td.textContent = text;
-      if (cls) td.className = cls;
-      tr.appendChild(td);
-      return td;
-    };
-
-    cell(sub.assignmentName);
-    cell(sub.className);
-    cell(fmtDate(sub.submittedAt));
-    cell(sub.similarity == null ? '–' : `${sub.similarity}%`, sub.status === 'flagged' ? 'num num--high' : 'num');
-
-    const pill = document.createElement('span');
-    pill.className = `pill pill--${sub.status}`;
-    pill.textContent = statusLabel[sub.status];
-    cell('').appendChild(pill);
-
-    // no point showing the report link til the analysis is done
-    const action = cell('');
-    if (sub.status === 'pending') {
-      action.textContent = 'Analyzing…';
-      action.className = 'muted';
-    } else {
-      const a = document.createElement('a');
-      a.href = `report.html?id=${encodeURIComponent(sub.id)}`;
-      a.textContent = 'View report';
-      action.appendChild(a);
-    }
-    return tr;
-  }
-
   async function loadSubmissions() {
     const subs = await PantherAPI.getSubmissions();
     const rows = $('submission-rows');
     rows.replaceChildren();
 
+    // dashboard only shows the 5 newest, the full list is on the submissions page
     if (!subs.length) {
-      rows.innerHTML = '<tr><td colspan="6" class="empty">No submissions yet. Upload your first assignment above.</td></tr>';
+      rows.appendChild(PantherUI.messageRow('No submissions yet. Upload your first assignment above.'));
     } else {
-      subs.forEach((s) => rows.appendChild(buildRow(s)));
+      subs.slice(0, 5).forEach((s) => rows.appendChild(PantherUI.buildRow(s)));
     }
 
     // pending ones don't count in the average, they don't have a score yet

@@ -19,11 +19,11 @@
     </a>
     <nav class="nav__links">
       <a href="dashboard.html" class="is-active">Dashboard</a>
-      <a href="#submissions">Submissions</a>
-      <a href="#about">About</a>
+      <a href="submissions.html">Submissions</a>
+      <a href="about.html">About</a>
     </nav>
     <!-- name + avatar fill in based on whoever's signed in -->
-    <div class="nav__user">
+    <div class="nav__user" id="nav-user">
       <img class="avatar" id="user-avatar" alt="" hidden>
       <span class="avatar avatar--initials" id="user-initials" hidden></span>
       <span id="user-name"></span>
@@ -69,7 +69,10 @@
 
     <!-- recent submissions table, dashboard.js builds the rows -->
     <section class="card table-card" id="submissions">
-      <h2>Recent submissions</h2>
+      <div class="table-head">
+        <h2>Recent submissions</h2>
+        <a href="submissions.html">View all</a>
+      </div>
       <table>
         <thead>
           <tr><th>Assignment</th><th>Class</th><th>Submitted</th><th>Similarity</th><th>Status</th><th>Action</th></tr>
@@ -84,6 +87,7 @@
   <!-- supabase library, gotta load this before api.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>

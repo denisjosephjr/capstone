@@ -7,7 +7,7 @@
   const roleInput = form.querySelector('input[name="role"]');
   const roleButtons = form.querySelectorAll('.role-toggle button');
 
-  // already logged in? just send them to the dashboard
+
   if (await PantherAPI.getCurrentUser()) {
     window.location.href = 'dashboard.html';
     return;
