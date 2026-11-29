@@ -14,8 +14,6 @@
     return;
   }
 
-  if (PantherAPI.DEMO_MODE) document.getElementById('demo-note').hidden = false;
-
   // student / instructor toggle
   roleButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
