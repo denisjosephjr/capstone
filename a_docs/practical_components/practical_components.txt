@@ -1,11 +1,11 @@
 Components:
 ===========
 Website: (Hosted on Vercel) (npm?)
-    Frontend: HTML, CSS, JavaScript, (React) (Vite?)
+    Frontend: HTML, CSS, JavaScript, (React) - Vince 
     
-    Backend: (Hosted on Render) 
+    Backend: (Hosted on Render) - Denis Joseph and Taizo 
         
-        Supabase: User-Login Database
+        Supabase: User-Login Database - Mikhail Ts
                   Assignment Database
                        Vector Database derived from Assignment Data Base
 
@@ -26,7 +26,7 @@ App
 Scrapped GitHub Pages Concept:
 
 Under settings I enabled GitHub pages. This allows us to see a static webpage, 
-(mainly frontend). Backend won't work without another service. 
+(mainly frontend). Backend won't wo rk without another service. 
 
 As a consquence the repo has to be public. That would become a problem for 
 databases later, but we'll pivot by then.

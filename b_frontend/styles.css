@@ -1,0 +1,253 @@
+/*
+  pantherproof styles
+  one stylesheet for all 3 pages. colors and sizes are straight from the
+  figma file so if you change something here change it there too
+*/
+
+:root {
+  --blue: #2b55c5;
+  --navy: #14245a;
+  --bg: #f3f5fa;
+  --muted: #68728b;
+  --border: #dde2ed;
+  --divider: #e4e8f0;
+  --red: #c62828;
+  --red-soft: #fdeded;
+  --green: #1e7b4f;
+  --green-soft: #eaf5ef;
+  --card-shadow: 0 4px 16px rgba(20, 36, 90, 0.05);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* so the js can hide stuff no matter what */
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--navy);
+  background: var(--bg);
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* logo = paw + the pantherproof wordmark (both from the poster file) */
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo__paw { height: 44px; width: auto; }
+.logo__word { height: 34px; width: auto; }
+.logo--small .logo__paw { height: 36px; }
+.logo--small .logo__word { height: 27px; }
+a.logo:hover { text-decoration: none; }
+
+.card { background: #fff; border-radius: 12px; box-shadow: var(--card-shadow); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 44px; padding: 0 20px; border: 0; border-radius: 8px;
+  font: 600 14px "Inter", sans-serif; color: #fff; background: var(--blue); cursor: pointer;
+}
+.btn--navy { background: var(--navy); }
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+.pill {
+  display: inline-block; padding: 4px 14px; border-radius: 13px;
+  font-size: 11px; font-weight: 600;
+}
+.pill--accepted { background: var(--green-soft); color: var(--green); }
+.pill--flagged { background: var(--red-soft); color: var(--red); }
+
+.label { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+
+/* ---------- sign in page ---------- */
+
+.signin { display: flex; flex-wrap: wrap; min-height: 100vh; }
+
+/* left side, the blue panel */
+.brand {
+  flex: 1 1 480px; background: var(--blue); color: #fff;
+  padding: 45px 56px 40px; display: flex; flex-direction: column;
+}
+.brand__top { display: flex; justify-content: space-between; align-items: center; }
+.brand__top a { color: #fff; font-size: 14px; font-weight: 500; }
+.brand h1 { font-size: 43px; line-height: 1.16; margin: auto 0 48px; padding-top: 120px; }
+.benefits { list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-direction: column; gap: 15px; }
+.benefits li { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
+.benefits span {
+  width: 24px; height: 24px; border-radius: 12px; background: #4167ce;
+  display: grid; place-items: center; font-size: 13px; font-weight: 600;
+}
+.brand footer { border-top: 1px solid #5275d1; margin-top: 60px; padding-top: 22px; font-size: 11.5px; color: #dce5ff; }
+
+/* right side, the actual sign in card */
+.signin__panel { flex: 1 1 480px; display: grid; place-items: center; padding: 40px 24px; }
+.signin__card {
+  width: 100%; max-width: 448px; background: #fff; border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(20, 36, 90, 0.08); padding: 31px 36px 36px;
+}
+.signin__card h2 { font-size: 32px; margin: 0; }
+.signin__card .subtitle { color: var(--muted); font-size: 15px; margin: 8px 0 22px; }
+
+.role-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 29px; }
+.role-toggle button {
+  height: 38px; border: 0; border-radius: 7px; background: transparent;
+  font: 500 14px "Inter", sans-serif; color: var(--muted); cursor: pointer;
+}
+.role-toggle button.is-active { background: var(--blue); color: #fff; font-weight: 600; }
+
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 21px; }
+.field__row { display: flex; justify-content: space-between; align-items: baseline; }
+.field label { font-size: 13px; font-weight: 600; }
+.field__row a { font-size: 12px; font-weight: 500; }
+.field input {
+  height: 48px; border: 1px solid var(--border); border-radius: 8px; padding: 0 14px;
+  font: 15px "Inter", sans-serif; color: var(--navy);
+}
+.field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+.signin__card .btn { width: 100%; height: 48px; margin-top: 3px; border-radius: 9px; }
+.signup { text-align: center; font-size: 13px; color: var(--muted); margin: 31px 0 0; }
+.signup a { font-weight: 600; margin-left: 20px; }
+
+
+/* ---------- this is for the navigation bar ---------- */
+
+.nav { background: var(--navy); height: 76px; padding: 0 56px; display: flex; align-items: center; gap: 76px; }
+.nav__links { display: flex; gap: 36px; height: 100%; }
+.nav__links a {
+  display: flex; align-items: center; color: #ced7f1; font-size: 14px; font-weight: 500;
+  border-bottom: 4px solid transparent; padding-top: 4px;
+}
+.nav__links a.is-active { color: #fff; font-weight: 600; border-bottom-color: #7799ff; }
+.nav__links a:hover { text-decoration: none; color: #fff; }
+.nav__user { margin-left: auto; display: flex; align-items: center; gap: 12px; color: #fff; font-size: 14px; font-weight: 500; }
+.nav__user img.avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+
+/* ---------- dashboard ---------- */
+
+.page { max-width: 1280px; margin: 0 auto; padding: 27px 56px 40px; }
+.page h1 { font-size: 28px; margin: 0 0 20px; }
+
+/* upload box, dashed border so it looks like "drop stuff here" */
+.upload {
+  background: #fff; border: 1.5px dashed #b7c6ea; border-radius: 14px;
+  padding: 28px; display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-start;
+}
+.upload__icon { width: 48px; height: 48px; border-radius: 12px; background: #edf2ff; display: grid; place-items: center; }
+.upload__text { flex: 1 1 400px; }
+.upload__text h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+.upload__text p { font-size: 13px; color: var(--muted); margin: 0; }
+.upload__text .note { font-size: 12px; margin-top: 34px; }
+.upload__controls { display: flex; align-items: flex-end; gap: 16px; }
+.upload__controls label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.select {
+  width: 210px; height: 44px; border: 1px solid var(--border); border-radius: 8px; padding: 0 36px 0 13px;
+  font: 14px "Inter", sans-serif; color: var(--muted); background: #fff url("assets/select-chevron.svg") no-repeat right 18px center;
+  appearance: none;
+}
+.upload__controls .btn { width: 116px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 20px 0 22px; }
+.stats .card { padding: 19px 24px 18px; }
+.stats strong { display: block; font-size: 28px; margin-top: 4px; }
+
+/* recent submissions table */
+.table-card { border-radius: 14px; overflow-x: auto; }
+.table-card h2 { font-size: 18px; font-weight: 600; margin: 0; padding: 17px 24px 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+th { background: #f8f9fc; color: var(--muted); font-size: 11px; font-weight: 600; text-align: left; padding: 9px 24px; }
+td { padding: 11px 24px; border-top: 1px solid var(--divider); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child, td.num { font-weight: 500; }
+td.num--high { color: var(--red); }
+td a { font-weight: 600; }
+
+
+/* ---------- similarity report ---------- */
+
+.report { max-width: 1280px; margin: 0 auto; padding: 28px 48px 40px; }
+.report__header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 20px; }
+.report__header .back { font-size: 13px; font-weight: 500; }
+.report__header h1 { font-size: 25px; margin: 17px 0 0; }
+
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 22px; }
+.summary .card { box-shadow: none; padding: 18px 20px; min-height: 112px; }
+.summary .big { display: block; font-size: 34px; font-weight: 700; margin-top: 6px; }
+.summary .medium { display: block; font-size: 23px; font-weight: 600; margin-top: 14px; }
+.summary .pill { font-size: 13px; padding: 6px 22px; border-radius: 16px; margin-top: 16px; }
+.score-card { position: relative; }
+.score-card svg { position: absolute; right: 19px; top: 25px; }
+
+.report__body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+.panel { background: #fff; border-radius: 14px; overflow: hidden; }
+.panel__head { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--divider); }
+.panel__head h2 { font-size: 17px; font-weight: 600; margin: 0; }
+.panel__head small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.count { background: var(--bg); border-radius: 12px; padding: 4px 14px; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* code viewer, every line is its own row so we can color the matched ones */
+.code { position: relative; padding: 12px 22px 18px 0; font: 11.5px/16.5px "Roboto Mono", monospace; overflow-x: auto; }
+.code ol { list-style: none; margin: 0; padding: 0; counter-reset: line; }
+.code li { counter-increment: line; display: flex; white-space: pre; }
+.code li::before {
+  content: counter(line); width: 41px; flex: none; text-align: right; padding-right: 16px;
+  color: #7d879d; font-size: 11px;
+}
+.code li code { flex: 1; font: inherit; padding-left: 15px; border-left: 3px solid transparent; }
+/* report.js sets the highlight colors so they always match the dots on the right */
+.code li[data-source] { cursor: default; }
+
+.tooltip {
+  position: absolute; left: 321px; top: 0; background: var(--navy); pointer-events: none; color: #fff;
+  font: 500 12px "Inter", sans-serif; padding: 8px 12px; border-radius: 7px; width: 337px;
+}
+.tooltip img { position: absolute; left: 22px; bottom: -6px; }
+
+.sources { list-style: none; margin: 0; padding: 16px 18px 30px; display: flex; flex-direction: column; gap: 10px; }
+.source { border: 1px solid var(--divider); border-radius: 9px; padding: 12px 16px 18px 35px; position: relative; }
+.source::before { content: ""; position: absolute; left: 15px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.source__top { display: flex; justify-content: space-between; align-items: baseline; }
+.source__top strong { font-size: 14px; font-weight: 600; }
+.source__top span { font-size: 17px; font-weight: 700; color: var(--c); }
+.source p { margin: 4px 0 10px; font-size: 12px; color: var(--muted); }
+.bar { height: 5px; border-radius: 3px; background: var(--track); }
+.bar span { display: block; height: 100%; border-radius: 3px; background: var(--c); }
+
+
+/* ---------- stuff the js turns on and off ---------- */
+
+.form-error { margin: -6px 0 16px; padding: 10px 12px; border-radius: 8px; background: var(--red-soft); color: var(--red); font-size: 13px; line-height: 1.4; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.pill--pending { background: #fff4e0; color: #9a5b00; }
+.note--error { color: var(--red) !important; }
+.note--ok { color: var(--green) !important; }
+.upload.is-dragging { border-color: var(--blue); background: #f5f8ff; }
+td.empty, li.empty { color: var(--muted); text-align: center; padding: 28px 24px; list-style: none; font-size: 13px; }
+td.muted { color: var(--muted); }
+
+/* account menu under the lil arrow */
+.nav__user { position: relative; }
+.menu-btn { background: none; border: 0; padding: 8px; cursor: pointer; display: grid; place-items: center; border-radius: 6px; }
+.menu-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.menu { position: absolute; right: 0; top: 48px; background: #fff; border-radius: 10px; box-shadow: 0 8px 24px rgba(20, 36, 90, 0.15); padding: 6px; min-width: 140px; z-index: 10; }
+.menu button { width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; border-radius: 6px; font: 500 14px "Inter", sans-serif; color: var(--navy); cursor: pointer; }
+.menu button:hover { background: var(--bg); }
+.avatar--initials { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+/* printing the report = "download pdf". hides the buttons, keeps the content */
+@media print {
+  .report__header .btn, .back, .tooltip { display: none !important; }
+  body { background: #fff; }
+}
+
+
+/* small screens, stack stuff instead of squishing it */
+@media (max-width: 900px) {
+  .nav { padding: 0 20px; gap: 24px; }
+  .nav__links { gap: 18px; }
+  .page, .report { padding-left: 20px; padding-right: 20px; }
+  .stats, .summary, .report__body { grid-template-columns: 1fr; }
+  .report__header { flex-direction: column; align-items: flex-start; }
+  .tooltip { display: none; }
+}

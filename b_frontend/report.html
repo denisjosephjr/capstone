@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PantherProof | Similarity report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/paw-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- which report shows up comes from the url, like report.html?id=102 -->
+  <main class="report">
+
+    <header class="report__header">
+      <div>
+        <a class="back" href="dashboard.html">← Back to dashboard</a>
+        <h1 id="report-title">Loading report…</h1>
+      </div>
+      <!-- just opens the print thing, "save as pdf" is in there -->
+      <button class="btn btn--navy" type="button" id="download-btn">
+        <img src="assets/download-icon.svg" width="15.7" height="17.7" alt="">Download PDF
+      </button>
+    </header>
+
+    <!-- the 4 main numbers, this is what the instructor checks first -->
+    <section class="summary">
+      <div class="card score-card">
+        <span class="label">Overall similarity</span>
+        <span class="big" id="score">–</span>
+        <!-- report.js draws the ring so it matches the real score -->
+        <svg id="score-ring" width="62" height="62" viewBox="0 0 62 62" role="img" aria-label="Similarity score">
+          <circle cx="31" cy="31" r="26" fill="none" stroke="#e8edf8" stroke-width="6"></circle>
+          <circle id="score-arc" cx="31" cy="31" r="26" fill="none" stroke="#2b55c5" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="0 163.4" transform="rotate(-90 31 31)"></circle>
+        </svg>
+      </div>
+      <div class="card">
+        <span class="label">Instructor threshold</span>
+        <span class="big" id="threshold">–</span>
+      </div>
+      <div class="card">
+        <span class="label">Status</span><br>
+        <span class="pill" id="status-pill">–</span>
+      </div>
+      <div class="card">
+        <span class="label">AI vs. human</span>
+        <span class="medium" id="ai-verdict">–</span>
+      </div>
+    </section>
+
+    <section class="report__body">
+
+      <!-- this is for the student's code, matched lines get colored the same as their source on the right -->
+      <div class="panel">
+        <div class="panel__head"><h2>Student code</h2><small id="file-name"></small></div>
+        <div class="code" id="code-box">
+          <ol id="code-lines"></ol>
+          <!-- hover a highlighted line and it tells you which source it matches -->
+          <div class="tooltip" id="tooltip" hidden><span id="tooltip-text"></span><img src="assets/tooltip-pointer.svg" width="12" height="7" alt=""></div>
+        </div>
+      </div>
+
+      <!-- where the matches came from, bar width = match % -->
+      <div class="panel">
+        <div class="panel__head"><h2>Matched sources</h2><span class="count" id="source-count">0</span></div>
+        <ul class="sources" id="source-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- supabase library, gotta load this before api.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/api.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
