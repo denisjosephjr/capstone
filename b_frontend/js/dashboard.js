@@ -10,19 +10,19 @@
     return;
   }
 
-  // ---------- this is for the navigation and greeting thing ----------
+  // this is for the navigation and greeting thing
 
   PantherUI.initNav(user);
   $('greeting').textContent = `Welcome back, ${user.firstName}`;
 
 
-  // ---------- class dropdown ----------
+  // class dropdown
 
   const classes = await PantherAPI.getClasses();
   classes.forEach((c) => $('class').add(new Option(c.name, c.id)));
 
 
-  // ---------- stats + the table ----------
+  // stats + the table
 
   async function loadSubmissions() {
     const subs = await PantherAPI.getSubmissions();
@@ -47,7 +47,7 @@
   await loadSubmissions();
 
 
-  // ---------- upload stuff ----------
+  // upload stuff
 
   let pickedFile = null;
   const status = $('upload-status');

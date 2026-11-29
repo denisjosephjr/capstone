@@ -20,7 +20,7 @@
 */
 window.PantherAPI = (() => {
 
-  // ---------- setup ----------
+  // setup
 
   const SUPABASE_URL = 'YOUR_SUPABASE_URL';
   const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // the public anon key, NOT the service key
@@ -54,9 +54,7 @@ window.PantherAPI = (() => {
   }
 
 
-  // =====================================================================
-  //  the real supabase version
-  // =====================================================================
+  // the real supabase version
 
   const real = {};
 
@@ -66,12 +64,12 @@ window.PantherAPI = (() => {
     so we need 2 postgres functions made as SECURITY DEFINER:
 
       login_precheck(p_identifier text, p_role text)
-        -> { email, reason, attempts_left }
+        gives back { email, reason, attempts_left }
            reason is null if they're good to try, otherwise
            'not_found' | 'wrong_role' | 'locked'
 
       record_login_result(p_identifier text, p_success boolean)
-        -> { attempts_left }   (adds to failed_attempts, or resets it if they got in)
+        gives back { attempts_left }   (adds to failed_attempts, or resets it if they got in)
   */
   real.signIn = async (identifier, password, role) => {
     const pre = check(await db.rpc('login_precheck', { p_identifier: identifier, p_role: role }));
@@ -235,10 +233,8 @@ window.PantherAPI = (() => {
   };
 
 
-  // =====================================================================
-  //  demo version, only runs while the supabase keys aren't filled in
-  //  everything here just lives in localStorage in your browser
-  // =====================================================================
+  // demo version, only runs while the supabase keys aren't filled in
+  // everything here just lives in localStorage in your browser
 
   const demo = {};
 
@@ -255,7 +251,7 @@ window.PantherAPI = (() => {
   // lil fake delay so the loading states still show up
   const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 
-  // "jordan.lee@gsu.edu" -> "Jordan", so the greeting looks normal
+  // turns "jordan.lee@gsu.edu" into "Jordan" so the greeting looks normal
   const nameFrom = (text) => {
     const first = text.split('@')[0].split(/[._\s-]/)[0] || 'there';
     return first.charAt(0).toUpperCase() + first.slice(1);

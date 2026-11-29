@@ -28,7 +28,7 @@
     { main: '#c77700', soft: '#fdf2e1' },
   ];
 
-  // ---------- header ----------
+  // header
 
   const date = new Date(report.submittedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   $('report-title').textContent = `${report.assignmentName} · ${report.className} · Submitted ${date}`;
@@ -36,7 +36,7 @@
   $('download-btn').addEventListener('click', () => window.print());
 
 
-  // ---------- the 4 summary cards ----------
+  // the 4 summary cards
 
   const pending = report.similarity == null;
   $('score').textContent = pending ? '–' : `${report.similarity}%`;
@@ -54,7 +54,7 @@
   $('score-ring').setAttribute('aria-label', pending ? 'Not scored yet' : `${report.similarity} percent`);
 
 
-  // ---------- code viewer ----------
+  // code viewer
 
   // figure out which source each line goes with (first match gets it)
   const lineSource = {};
@@ -80,7 +80,7 @@
   });
 
 
-  // ---------- tooltip for the highlighted lines ----------
+  // tooltip for the highlighted lines
 
   const tooltip = $('tooltip');
   const box = $('code-box');
@@ -99,7 +99,7 @@
   box.addEventListener('mouseleave', () => { tooltip.hidden = true; });
 
 
-  // ---------- matched sources list ----------
+  // matched sources list
 
   $('source-count').textContent = report.sources.length;
   const srcList = $('source-list');
