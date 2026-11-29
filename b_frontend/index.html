@@ -14,6 +14,9 @@
 
     <!-- left side is the pitch, first thing ppl see so keep it short -->
     <section class="brand">
+      <!-- big faded paw in the corner so the blue doesn't look so empty -->
+      <img src="assets/paw-logo.png" class="brand__watermark" alt="" aria-hidden="true">
+
       <div class="brand__top">
         <!-- logo from the poster file, paw + the wordmark -->
         <span class="logo">
@@ -23,13 +26,24 @@
         <a href="#about">About</a>
       </div>
 
-      <h1>Check your work<br>before you turn it in.</h1>
+      <div class="brand__body">
+        <span class="eyebrow">Built for GSU coursework</span>
+        <h1>Check your work<br>before you turn it in.</h1>
+        <p class="brand__lead">Upload your code or paper and see how it stacks up. We look at meaning and structure, not just matching words.</p>
 
-      <ul class="benefits">
-        <li><span aria-hidden="true">✓</span>Semantic code and text analysis</li>
-        <li><span aria-hidden="true">✓</span>Highlighted similarity reports</li>
-        <li><span aria-hidden="true">✓</span>Know the quality of your work</li>
-      </ul>
+        <ul class="benefits">
+          <li><span aria-hidden="true">✓</span>Semantic code and text analysis</li>
+          <li><span aria-hidden="true">✓</span>Highlighted similarity reports</li>
+          <li><span aria-hidden="true">✓</span>Know the quality of your work</li>
+        </ul>
+
+        <!-- this is the how it works thing, quick 3 steps -->
+        <ol class="steps">
+          <li><b>01</b><strong>Upload</strong><span>Drop in your code, pdf, docx or txt.</span></li>
+          <li><b>02</b><strong>Compare</strong><span>We check it by meaning and structure.</span></li>
+          <li><b>03</b><strong>Review</strong><span>Get a report with the matches highlighted.</span></li>
+        </ol>
+      </div>
 
       <footer>Team #6 · CSC 4351 Capstone 1 · Georgia State University</footer>
     </section>
@@ -60,12 +74,15 @@
           <input id="password" name="password" type="password" autocomplete="current-password" required>
         </div>
 
+        <!-- only shows up while supabase isn't hooked up yet -->
+        <p class="demo-note" id="demo-note" hidden>Demo mode: any username and password works.</p>
+
         <!-- errors pop up here (wrong password, no account, locked out, etc) -->
         <p class="form-error" id="signin-error" role="alert" hidden></p>
 
         <button type="submit" class="btn btn--navy" id="signin-btn">Sign in</button>
 
-        <p class="signup">New to PantherProof?<a href="#create">Create an account</a></p>
+        <p class="signup">New to PantherProof?<a href="signup.html">Create an account</a></p>
       </form>
     </section>
   </main>

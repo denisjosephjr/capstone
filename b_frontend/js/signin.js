@@ -13,6 +13,9 @@
     return;
   }
 
+  // demo mode
+  if (PantherAPI.DEMO_MODE) document.getElementById('demo-note').hidden = false;
+
   // this is for the student / instructor toggle
   roleButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -38,10 +41,13 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = form.username.value.trim();
+    let username = form.username.value.trim();
     const password = form.password.value;
 
-    if (!username || !password) {
+    // in demo mode you can leave it blank and it just logs you in as "Student" or "Instructor"
+    if (PantherAPI.DEMO_MODE && !username) username = roleInput.value;
+
+    if (!PantherAPI.DEMO_MODE && (!username || !password)) {
       showError('Fill in both your username and password.');
       return;
     }

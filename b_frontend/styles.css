@@ -67,16 +67,40 @@ a.logo:hover { text-decoration: none; }
 .brand {
   flex: 1 1 480px; background: var(--blue); color: #fff;
   padding: 45px 56px 40px; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
 }
+/* the big faded paw, turned all white so it just reads as texture */
+.brand__watermark {
+  position: absolute; right: -90px; bottom: -70px; width: 520px; max-width: 70%;
+  filter: brightness(0) invert(1); opacity: 0.07; pointer-events: none;
+}
+.brand > * { position: relative; }
+.brand > .brand__watermark { position: absolute; }
+/* middle chunk, centered up and down so it fills the panel */
+.brand__body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 560px; padding: 56px 0; }
+.eyebrow {
+  align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+}
+.brand__lead { font-size: 17px; line-height: 1.55; color: #dce5ff; margin: 0 0 30px; max-width: 480px; }
 .brand__top { display: flex; justify-content: space-between; align-items: center; }
 .brand__top a { color: #fff; font-size: 14px; font-weight: 500; }
-.brand h1 { font-size: 43px; line-height: 1.16; margin: auto 0 48px; padding-top: 120px; }
-.benefits { list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-direction: column; gap: 15px; }
+.brand h1 { font-size: 43px; line-height: 1.16; margin: 0 0 18px; }
+.benefits { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-direction: column; gap: 15px; }
 .benefits li { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
 .benefits span {
   width: 24px; height: 24px; border-radius: 12px; background: #4167ce;
   display: grid; place-items: center; font-size: 13px; font-weight: 600;
 }
+/* the how it works cards */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.steps li {
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.steps b { font-size: 12px; font-weight: 600; color: #b9c9f5; }
+.steps strong { font-size: 15px; }
+.steps span { font-size: 13px; line-height: 1.45; color: #dce5ff; }
 .brand footer { border-top: 1px solid #5275d1; margin-top: 60px; padding-top: 22px; font-size: 11.5px; color: #dce5ff; }
 
 /* right side, the actual sign in card */
@@ -105,6 +129,12 @@ a.logo:hover { text-decoration: none; }
 }
 .field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-pair .field { min-width: 0; }
+.optional { font-weight: 400; color: var(--muted); }
+.hint { font-size: 12px; color: var(--muted); margin: -12px 0 18px; }
+.demo-note { margin: -6px 0 16px; padding: 10px 12px; border-radius: 8px; background: #edf2ff; color: var(--blue); font-size: 13px; }
+.form-ok { margin: -6px 0 16px; padding: 10px 12px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 13px; line-height: 1.4; }
 .signin__card .btn { width: 100%; height: 48px; margin-top: 3px; border-radius: 9px; }
 .signup { text-align: center; font-size: 13px; color: var(--muted); margin: 31px 0 0; }
 .signup a { font-weight: 600; margin-left: 20px; }
@@ -242,6 +272,18 @@ td.muted { color: var(--muted); }
 }
 
 
+/* shorter laptop screens, tighten the blue panel so the step cards still fit */
+@media (max-height: 820px) and (min-width: 901px) {
+  .brand { padding-top: 32px; padding-bottom: 28px; }
+  .brand__body { padding: 24px 0; }
+  .eyebrow { margin-bottom: 14px; }
+  .brand h1 { font-size: 36px; margin-bottom: 12px; }
+  .brand__lead { font-size: 15px; margin-bottom: 18px; }
+  .benefits { gap: 10px; margin-bottom: 22px; }
+  .steps li { padding: 12px 14px; }
+  .brand footer { margin-top: 20px; padding-top: 14px; }
+}
+
 /* small screens, stack stuff instead of squishing it */
 @media (max-width: 900px) {
   .nav { padding: 0 20px; gap: 24px; }
@@ -250,4 +292,6 @@ td.muted { color: var(--muted); }
   .stats, .summary, .report__body { grid-template-columns: 1fr; }
   .report__header { flex-direction: column; align-items: flex-start; }
   .tooltip { display: none; }
+  .steps, .field-pair { grid-template-columns: 1fr; }
+  .brand { padding: 32px 24px; }
 }
