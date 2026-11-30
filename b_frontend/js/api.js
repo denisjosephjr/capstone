@@ -35,6 +35,9 @@ window.PantherAPI = (() => {
   // ERD doesn't have a threshold column on classes yet so this is the cutoff for now
   const DEFAULT_THRESHOLD = 30;
 
+  // the Render backend that does the similarity analysis (no secrets in this url)
+  const BACKEND_URL = 'https://YOUR-BACKEND.onrender.com';
+
   // throws supabase errors so the pages can show a msg
   const check = ({ data, error }) => { if (error) throw error; return data; };
 
@@ -192,7 +195,10 @@ window.PantherAPI = (() => {
     return {
       ...sub,
       code: row.source_code || '',
-      aiVerdict: flag == null ? null : (flag ? 'Likely AI-assisted' : 'Likely human'),
+      aiVerdict: flag == null ? null
+        : flag === 'ai' ? 'Likely AI-assisted'
+        : flag === 'human' ? 'Likely human'
+        : 'Not assessed yet',
       sources: (dist.sources || []).map((s) => ({
         label: s.label,
         className: s.class_name,
@@ -221,13 +227,25 @@ window.PantherAPI = (() => {
       .from('submissions')
       .insert({
         user_id: user.id,
-        class_id: Number(classId),
+        class_id: classId,
         assignment_name: file.name.replace(/\.[^.]+$/, ''),
         file_type: ext,
         source_code: sourceCode,
       })
       .select(SUBMISSION_FIELDS)
       .single());
+
+    // kick off the similarity analysis. not awaited on purpose: Render's free tier can
+    // take ~30s to wake up, and the upload shouldn't hang. the report stays 'pending'
+    // until it's done, refresh the dashboard to see it.
+    db.auth.getSession().then(({ data }) => fetch(`${BACKEND_URL}/analyze`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${data.session.access_token}`,
+      },
+      body: JSON.stringify({ submission_id: row.submission_id }),
+    })).catch(() => { /* report just stays pending */ });
 
     return toSubmission(row);
   };

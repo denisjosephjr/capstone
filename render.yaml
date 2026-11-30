@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ias-das-backend
+    runtime: python
+    rootDir: c_backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://capstone-bfrontend.vercel.app
